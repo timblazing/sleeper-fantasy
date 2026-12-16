@@ -87,8 +87,8 @@ describe("AppSidebar", () => {
   it("groups navigation into League, Players and Tools, in order", () => {
     const { container } = renderSidebar(league(true));
     const rendered = hrefs(container).filter((href): href is string => href !== null && href.startsWith("/123"));
-    expect(rendered.slice(0, 11)).toEqual([
-      "/123", "/123/matchups/4", "/123/standings", "/123/teams", "/123/activity", "/123/history",
+    expect(rendered.slice(0, 12)).toEqual([
+      "/123", "/123/matchups/4", "/123/standings", "/123/playoffs", "/123/teams", "/123/activity", "/123/history",
       "/123/players", "/123/injuries",
       "/123/trade", "/123/scouting-report", "/123/draft-insights",
     ]);
@@ -110,11 +110,9 @@ describe("AppSidebar", () => {
     const { container } = renderSidebar(league(true));
     const rendered = hrefs(container);
     expect(rendered).not.toContain("/123/power-rankings");
-    expect(rendered).not.toContain("/123/playoffs");
     expect(rendered).not.toContain("/123/draft");
     expect(screen.queryByText("Analytics")).not.toBeInTheDocument();
     expect(screen.queryByText("Power Rankings")).not.toBeInTheDocument();
-    expect(screen.queryByText("Playoffs")).not.toBeInTheDocument();
     expect(screen.queryByText("League History")).not.toBeInTheDocument();
   });
 

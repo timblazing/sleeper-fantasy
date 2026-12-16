@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { findTeamForUser, getLeagueValueContext, type LeagueTeam } from "@/lib/league-values";
-import { buildBracket, type PlayoffBracket } from "@/lib/playoff-bracket";
+import { buildBracket, roundWeeks, type PlayoffBracket } from "@/lib/playoff-bracket";
 import { liveSource, type LeagueSource } from "@/lib/league-source";
 import { getNflLeaguesForUsername, settledTtl } from "@/lib/sleeper";
 import type { SleeperAccount, SleeperBracketGame, SleeperMatchup } from "@/lib/types";
@@ -530,6 +530,18 @@ export async function getPlayoffPicture(leagueId: string, username?: string, sou
     source.getLosersBracket(leagueId).catch(() => [] as SleeperBracketGame[]),
   ]);
 
+  // Bracket scores come from the playoff weeks' matchups, fetched only once the bracket is live.
+  const roundType = context.league.settings.playoff_round_type ?? 0;
+  const totalRounds = Math.max(0, ...[...winnersGames, ...losersGames].map((game) => game.r));
+  const playoffWeeks = Array.from({ length: totalRounds }, (_, index) => roundWeeks(index + 1, totalRounds, playoffWeekStart, roundType))
+    .flat()
+    .filter((week) => context.league.status === "complete" || context.league.season !== context.state.season || week <= context.week);
+  const points = new Map(await Promise.all(playoffWeeks.map(async (week) => {
+    const matchups = await source.getMatchups(leagueId, week, settledTtl(context.league, context.state, week)).catch(() => [] as SleeperMatchup[]);
+    return [week, new Map(matchups.map((matchup) => [matchup.roster_id, matchup.points ?? 0]))] as const;
+  })));
+  const bracketOptions = { playoffWeekStart, roundType, points };
+
   const schedule = buildSchedule(weeks, context.week);
   const team = findTeamForUser(context, account?.userId) ?? null;
   const divisionByRoster = new Map([...context.base.teamByRoster].map(([rosterId, identity]) => [rosterId, identity.division]));
@@ -589,8 +601,8 @@ export async function getPlayoffPicture(leagueId: string, username?: string, sou
   const weeksPlayed = new Set(schedule.filter((game) => game.played).map((game) => game.week)).size;
 
   return {
-    winnersBracket: buildBracket(winnersGames, rows, "winners"),
-    losersBracket: buildBracket(losersGames, rows, "losers"),
+    winnersBracket: buildBracket(winnersGames, rows, "winners", bracketOptions),
+    losersBracket: buildBracket(losersGames, rows, "losers", bracketOptions),
     path,
     teams: context.teams.length,
     playoffTeams,
