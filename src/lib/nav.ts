@@ -8,6 +8,7 @@ import {
   HistoryIcon,
   LayoutDashboardIcon,
   ListOrderedIcon,
+  Rows3Icon,
   ScaleIcon,
   SwordsIcon,
   TrophyIcon,
@@ -23,7 +24,8 @@ export type NavEntry = { title: string; segment: string | null; icon: ComponentT
 export const leagueNav: NavEntry[] = [
   { title: "Dashboard", segment: null, icon: LayoutDashboardIcon },
   { title: "Matchups", segment: "matchups", icon: SwordsIcon },
-  { title: "Standings", segment: "standings", icon: TrophyIcon },
+  { title: "Standings", segment: "standings", icon: Rows3Icon },
+  { title: "Playoffs", segment: "playoffs", icon: TrophyIcon },
   { title: "Teams", segment: "teams", icon: UsersRoundIcon },
   { title: "Activity", segment: "activity", icon: ActivityIcon },
   { title: "History", segment: "history", icon: HistoryIcon },

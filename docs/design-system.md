@@ -128,6 +128,7 @@ measured gain/loss. Do not add page-specific palettes or heavy card shadows.
 | Trade Calculator | Build both sides of a deal | Staged totals, net value, live comparison and clearly labelled basis |
 | Scouting Report | Find a compatible trade partner | A wrapping manager selector, roster needs, recorded trading cadence, transaction activity and draft preferences |
 | Draft Insights | Compare draft outcomes against slot cost | Position/round surplus, individual pick boards and manager details |
+| Playoffs (`/playoffs`) | Follow the road to the title | Knockout bracket with connectors, playoff-week scores, the connected team's path and placement games; the playoff race until the field is set |
 | Matchups | Compare this week's league contests | Live points, league-scored projections and starting lineups in a dialog |
 | Resources | Find relevant research | League-format filters, URL-backed search, featured sources and category anchors |
 | Player/team sheets | Inspect an asset without losing league context | Flat, dense sections; player performance/history and team position rooms/roster |
